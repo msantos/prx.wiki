@@ -25,48 +25,58 @@ a hierarchy of system processes
 
 #### <a name="Build">Build</a> ####
 
-$ rebar3 compile
+    $ rebar3 compile
 
 
 #### <a name="Quick_Start">Quick Start</a> ####
 
 `prx` has two basic operations: fork and exec.
 
+~~~ erlang
 % Spawn a new system process
 {ok, Task} = prx:fork(),
 
 % And a child of the process
 {ok, Child} = prx:fork(Task).
+~~~
 
 After fork()'ing, other calls can be made. For example:
 
+~~~ erlang
 UID = prx:getuid(Task),
 PID = prx:getpid(Child).
+~~~
 
 Calling exec() causes the process I/O to be treated as streams of data:
 
+~~~ erlang
 ok = prx:execvp(Child, ["/bin/cat", "-n"]),
 prx:stdin(Child, "test\n"),
 receive
-{stdout,Child,Stdout} ->
-Stdout
+{stdout,Child,Stdout} -> Stdout
 end.
+~~~
 
 
 #### <a name="Usage">Usage</a> ####
 
+~~~ erlang
 {ok, Task} = prx:fork(),
 ok = prx:execvp(Task, ["/bin/cat", "-n"],
 prx:stdin(Task, "test\n"),
 receive {stdout, Task, _} = Out -> Out end.
+~~~
 
+~~~ erlang
 {ok, Task} = prx:fork(),
 {ok, Child} = prx:fork(Task),
 OSPid = prx:call(Child, getpid, []),
 ok = prx:execvp(Child, ["/bin/cat", "-n"],
 prx:stdin(Child, "test\n"),
 receive {stdout, Child, _} = Out -> Out end.
+~~~
 
+~~~ erlang
 application:set_env(prx, options, [{exec, "sudo -n"}]),
     {ok, Task} = prx:fork(),
     {ok, Child} = prx:clone(Task, [clone_newnet, clone_newpid, clone_newipc,
@@ -75,6 +85,7 @@ application:set_env(prx, options, [{exec, "sudo -n"}]),
     ok = prx:execvp(Child, ["/bin/cat", "-n"],
     prx:stdin(Child, "test\n"),
     receive {stdout, Child, _} = Out -> Out end.
+~~~
 
 <script>
 // Jump directly to a referenced url given in trailing '[]:...'-notation
