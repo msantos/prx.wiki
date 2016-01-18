@@ -99,6 +99,6 @@ function url(tag) { var o=document.getElementById(tag); return o ? o.href : '#'+
 
 
 <table width="100%" border="0" summary="list of modules">
-<tr><td><a href="prx.md" class="module">prx</a></td></tr>
-<tr><td><a href="prx_drv.md" class="module">prx_drv</a></td></tr></table>
+<tr><td><a href="prx" class="module">prx</a></td></tr>
+<tr><td><a href="prx_drv" class="module">prx_drv</a></td></tr></table>
 
