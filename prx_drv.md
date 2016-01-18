@@ -4,7 +4,7 @@
 * [Function Index](#index)
 * [Function Details](#functions)
 
-Copyright (c) 2015 Michael Santos <michael.santos@gmail.com>
+Copyright (c) 2015-2016 Michael Santos <michael.santos@gmail.com>
 
 __Behaviours:__ [`gen_server`](gen_server.md).
 

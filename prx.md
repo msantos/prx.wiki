@@ -5,7 +5,7 @@
 * [Function Index](#index)
 * [Function Details](#functions)
 
-Copyright (c) 2015 Michael Santos <michael.santos@gmail.com>
+Copyright (c) 2015-2016 Michael Santos <michael.santos@gmail.com>
 
 __Behaviours:__ [`gen_fsm`](gen_fsm.md).
 
@@ -340,20 +340,13 @@ children(Task :: <a href="#type-task">task()</a>) -&gt; [<a href="#type-child">c
 Returns the list of child PIDs for this process.
 
 Each child task is a map composed of:
-
 * pid: system pid
-
 * exec: true if the child has called exec()
-
 * fdctl: parent end of CLOEXEC file descriptor used to monitor if
 the child process has called exec()
-
 * stdin: parent end of the child process' standard input
-
 * stdout: parent end of the child process' standard output
-
 * stderr: parent end of the child process' standard error
-
 
 <a name="chmod-3"></a>
 
@@ -519,9 +512,7 @@ application environment:
    | {ctldir, string()}
 ```
 
-*
-
-`{exec, Exec}`
+* `{exec, Exec}`
 
 Default: ""
 
@@ -533,18 +524,13 @@ For example, to start the process as root:
   application:set_env(prx, options, [{exec, "sudo -n"}])
 ```
 
-
-*
-
-`{progname, Path}`
+* `{progname, Path}`
 
 Default: priv/prx
 
 Sets the path to the prx executable.
 
-*
-
-`{ctldir, Path}`
+* `{ctldir, Path}`
 
 Default: priv
 
@@ -889,32 +875,24 @@ A list can be used for prctl operations requiring a C structure
 as an argument. List elements are used to contiguously populate
 a buffer (it is up to the caller to add padding):
 
-*
+* `binary()`: the element is copied directly into the buffer
 
-binary(): the element is copied directly into the buffer
+On return, the contents of the binary is returned to the
+caller.
 
-On return, the contents of the binary is returned
-to the caller.
+* `{ptr, N}`: N bytes of zero'ed memory is allocated. The pointer
+is placed in the buffer.
 
-*
+On return, the contents of the memory is returned to the
+caller.
 
-{ptr, N}: N bytes of memory is allocated and zero'ed. The
-pointer is placed in the buffer.
+* `{ptr, binary()}`
 
-On return, the contents of the memory is returned
-to the caller.
+Memory equal to the size of the binary is allocated and
+initialized with the contents of the binary.
 
-*
-
-{ptr, binary()}:
-
-Memory equal to the size of the binary is
-allocated and initialized with the contents of
-the binary.
-
-On return, the contents of the memory is returned
-to the caller.
-
+On return, the contents of the memory is returned to the
+caller.
 
 For example, to enforce a seccomp filter:
 
@@ -1028,9 +1006,7 @@ The Timeout value may be:
 * a map with these fields:
 
 * sec : number of seconds to wait
-
 * usec : number of microseconds to wait
-
 
 <a name="setenv-4"></a>
 
