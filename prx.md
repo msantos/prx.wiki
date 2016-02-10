@@ -212,7 +212,8 @@ uint64_t() = 0..18446744073709551615
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_getmode-1">cap_getmode/1</a></td><td>(FreeBSD only) cap_getmode(2) : returns capability mode status
 of process:
 <pre>   0 : false
-   1 : true</pre></td></tr><tr><td valign="top"><a href="#cap_rights_limit-3">cap_rights_limit/3</a></td><td>(FreeBSD only) cap_rights_limit(2) : set allowed rights(4)
+   1 : true</pre></td></tr><tr><td valign="top"><a href="#cap_ioctls_limit-3">cap_ioctls_limit/3</a></td><td>(FreeBSD only) cap_ioctls_limit(2) : set allowed ioctl(2)
+commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_rights_limit-3">cap_rights_limit/3</a></td><td>(FreeBSD only) cap_rights_limit(2) : set allowed rights(4)
 of file descriptor.</td></tr><tr><td valign="top"><a href="#chdir-2">chdir/2</a></td><td>chdir(2) : change process current working directory.</td></tr><tr><td valign="top"><a href="#children-1">children/1</a></td><td>Returns the list of child PIDs for this process.</td></tr><tr><td valign="top"><a href="#chmod-3">chmod/3</a></td><td>chmod(2) : change file permissions.</td></tr><tr><td valign="top"><a href="#chown-4">chown/4</a></td><td>chown(2) : change file ownership.</td></tr><tr><td valign="top"><a href="#chroot-2">chroot/2</a></td><td>chroot(2) : change root directory.</td></tr><tr><td valign="top"><a href="#clearenv-1">clearenv/1</a></td><td>clearenv(3) : zero process environment.</td></tr><tr><td valign="top"><a href="#clone-2">clone/2</a></td><td>(Linux only) clone(2) : create a new process.</td></tr><tr><td valign="top"><a href="#close-2">close/2</a></td><td>close(2) : close a file descriptor.</td></tr><tr><td valign="top"><a href="#cmd-2">cmd/2</a></td><td></td></tr><tr><td valign="top"><a href="#drv-1">drv/1</a></td><td></td></tr><tr><td valign="top"><a href="#environ-1">environ/1</a></td><td>environ(7) : return the process environment variables.</td></tr><tr><td valign="top"><a href="#execve-3">execve/3</a></td><td>execve(2) : replace the process image, specifying the environment
 for the new process image.</td></tr><tr><td valign="top"><a href="#execvp-2">execvp/2</a></td><td>execvp(2) : replace the current process image using the search path.</td></tr><tr><td valign="top"><a href="#exit-2">exit/2</a></td><td>exit(3) : cause the child process to exit.</td></tr><tr><td valign="top"><a href="#fcntl-3">fcntl/3</a></td><td>fcntl(2) : perform operation on a file descriptor.</td></tr><tr><td valign="top"><a href="#fcntl-4">fcntl/4</a></td><td>fcntl(2) : perform operation on a file descriptor with argument.</td></tr><tr><td valign="top"><a href="#fexecve-4">fexecve/4</a></td><td>fexecve(2) : replace the process image, specifying the environment
 for the new process image, using a previously opened file descriptor.</td></tr><tr><td valign="top"><a href="#fork-0">fork/0</a></td><td>fork(2) : create a new system process.</td></tr><tr><td valign="top"><a href="#fork-1">fork/1</a></td><td>fork(2) : create a child process.</td></tr><tr><td valign="top"><a href="#forkchain-1">forkchain/1</a></td><td></td></tr><tr><td valign="top"><a href="#getcwd-1">getcwd/1</a></td><td>getcwd(3) : return the current working directory.</td></tr><tr><td valign="top"><a href="#getenv-2">getenv/2</a></td><td>getenv(3) : retrieve an environment variable.</td></tr><tr><td valign="top"><a href="#getgid-1">getgid/1</a></td><td>getgid(2) : retrieve the processes' group ID.</td></tr><tr><td valign="top"><a href="#getgroups-1">getgroups/1</a></td><td>getgroups(2) : retrieve the list of supplementary groups.</td></tr><tr><td valign="top"><a href="#gethostname-1">gethostname/1</a></td><td>gethostname(2) : retrieve the system hostname.</td></tr><tr><td valign="top"><a href="#getpgrp-1">getpgrp/1</a></td><td>getpgrp(2) : retrieve the process group.</td></tr><tr><td valign="top"><a href="#getpid-1">getpid/1</a></td><td>getpid(2) : retrieve the system PID of the process.</td></tr><tr><td valign="top"><a href="#getpriority-3">getpriority/3</a></td><td>getpriority(2) : retrieve scheduling priority of process,
@@ -308,6 +309,17 @@ of process:
    0 : false
    1 : true
 ```
+
+<a name="cap_ioctls_limit-3"></a>
+
+### cap_ioctls_limit/3 ###
+
+<pre><code>
+cap_ioctls_limit(Task :: <a href="#type-task">task()</a>,Arg1 :: <a href="#type-fd">fd()</a>,Arg2 :: [<a href="#type-constant">constant()</a>]) -&gt;ok | {error, <a href="#type-posix">posix()</a>}
+</code></pre>
+
+(FreeBSD only) cap_ioctls_limit(2) : set allowed ioctl(2)
+commands on file descriptor
 
 <a name="cap_rights_limit-3"></a>
 
