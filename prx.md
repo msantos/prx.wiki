@@ -203,6 +203,16 @@ uint32_t() = 0..4294967295
 uint64_t() = 0..18446744073709551615
 </code></pre>
 
+
+
+
+### <a name="type-waitstatus">waitstatus()</a> ###
+
+
+<pre><code>
+waitstatus() = {exit_status, <a href="#type-int32_t">int32_t()</a>} |{termsig, atom()} |{stopsig, atom()} |continued
+</code></pre>
+
 <a name="index"></a>
 
 ## Function Index ##
@@ -220,7 +230,7 @@ for the new process image, using a previously opened file descriptor.</td></tr><
 process group or user.</td></tr><tr><td valign="top"><a href="#getresgid-1">getresgid/1</a></td><td>getresgid(2) : get real, effective and saved group ID.</td></tr><tr><td valign="top"><a href="#getresuid-1">getresuid/1</a></td><td>getresuid(2) : get real, effective and saved user ID.</td></tr><tr><td valign="top"><a href="#getrlimit-2">getrlimit/2</a></td><td>getrlimit(2) : retrieve the resource limits for a process.</td></tr><tr><td valign="top"><a href="#getsid-2">getsid/2</a></td><td>getsid(2) : retrieve the session ID.</td></tr><tr><td valign="top"><a href="#getuid-1">getuid/1</a></td><td>getuid(2) : returns the process user ID.</td></tr><tr><td valign="top"><a href="#ioctl-4">ioctl/4</a></td><td>ioctl(2) : control device.</td></tr><tr><td valign="top"><a href="#jail-2">jail/2</a></td><td>(FreeBSD only) jail(2) : restrict the current process in a system jail.</td></tr><tr><td valign="top"><a href="#kill-3">kill/3</a></td><td>kill(2) : terminate a process.</td></tr><tr><td valign="top"><a href="#lseek-4">lseek/4</a></td><td>lseek(2) : set file offset for read/write.</td></tr><tr><td valign="top"><a href="#mkdir-3">mkdir/3</a></td><td>mkdir(2) : create a directory.</td></tr><tr><td valign="top"><a href="#mkfifo-3">mkfifo/3</a></td><td>mkfifo(3) : create a named pipe.</td></tr><tr><td valign="top"><a href="#mount-6">mount/6</a></td><td>mount(2) : mount a filesystem, Linux style.</td></tr><tr><td valign="top"><a href="#mount-7">mount/7</a></td><td>(Solaris only) mount(2) : mount a filesystem.</td></tr><tr><td valign="top"><a href="#open-3">open/3</a></td><td>open(2) : returns a file descriptor associated with a file.</td></tr><tr><td valign="top"><a href="#open-4">open/4</a></td><td>open(2) : create a file, specifying permissions.</td></tr><tr><td valign="top"><a href="#pivot_root-3">pivot_root/3</a></td><td>(Linux only) pivot_root(2) : change the root filesystem.</td></tr><tr><td valign="top"><a href="#prctl-6">prctl/6</a></td><td>(Linux only) prctl(2) : operations on a process.</td></tr><tr><td valign="top"><a href="#read-3">read/3</a></td><td>read(2) : read bytes from a file descriptor.</td></tr><tr><td valign="top"><a href="#readdir-2">readdir/2</a></td><td>readdir(3) : retrieve list of objects in a directory.</td></tr><tr><td valign="top"><a href="#replace_process_image-1">replace_process_image/1</a></td><td>Replace the port process image using execve(2)/fexecve(2).</td></tr><tr><td valign="top"><a href="#replace_process_image-3">replace_process_image/3</a></td><td>Replace the port process image using execve(2)/fexecve(2).</td></tr><tr><td valign="top"><a href="#rmdir-2">rmdir/2</a></td><td>rmdir(2) : delete a directory.</td></tr><tr><td valign="top"><a href="#select-5">select/5</a></td><td>select(2) : poll a list of file descriptor for events.</td></tr><tr><td valign="top"><a href="#setenv-4">setenv/4</a></td><td>setenv(3) : set an environment variable.</td></tr><tr><td valign="top"><a href="#setgid-2">setgid/2</a></td><td>setgid(2) : set the GID of the process.</td></tr><tr><td valign="top"><a href="#setgroups-2">setgroups/2</a></td><td>setgroups(2) : set the supplementary groups of the process.</td></tr><tr><td valign="top"><a href="#sethostname-2">sethostname/2</a></td><td>sethostname(2) : set the system hostname.</td></tr><tr><td valign="top"><a href="#setns-2">setns/2</a></td><td>(Linux only) setns(2) : attach to a namespace.</td></tr><tr><td valign="top"><a href="#setns-3">setns/3</a></td><td>(Linux only) setns(2) : attach to a namespace, specifying
 namespace type.</td></tr><tr><td valign="top"><a href="#setpgid-3">setpgid/3</a></td><td>setpgid(2) : set process group.</td></tr><tr><td valign="top"><a href="#setpriority-4">setpriority/4</a></td><td>setpriority(2) : set scheduling priority of process, process
 group or user.</td></tr><tr><td valign="top"><a href="#setproctitle-2">setproctitle/2</a></td><td>setproctitle(3) : set the process title.</td></tr><tr><td valign="top"><a href="#setresgid-4">setresgid/4</a></td><td>setresgid(2) : set real, effective and saved group ID.</td></tr><tr><td valign="top"><a href="#setresuid-4">setresuid/4</a></td><td>setresuid(2) : set real, effective and saved user ID.</td></tr><tr><td valign="top"><a href="#setrlimit-3">setrlimit/3</a></td><td>setrlimit(2) : set a resource limit.</td></tr><tr><td valign="top"><a href="#setsid-1">setsid/1</a></td><td>setsid(2) : create a new session.</td></tr><tr><td valign="top"><a href="#setuid-2">setuid/2</a></td><td>setuid(2) : change UID.</td></tr><tr><td valign="top"><a href="#sh-2">sh/2</a></td><td></td></tr><tr><td valign="top"><a href="#sigaction-3">sigaction/3</a></td><td>sigaction(2) : set process behaviour for signals.</td></tr><tr><td valign="top"><a href="#start_link-1">start_link/1</a></td><td></td></tr><tr><td valign="top"><a href="#stdin-2">stdin/2</a></td><td>Send data to the standard input of the process.</td></tr><tr><td valign="top"><a href="#stop-1">stop/1</a></td><td>terminate the task.</td></tr><tr><td valign="top"><a href="#task-4">task/4</a></td><td></td></tr><tr><td valign="top"><a href="#umount-2">umount/2</a></td><td>umount(2) : unmount a filesystem.</td></tr><tr><td valign="top"><a href="#unlink-2">unlink/2</a></td><td>unlink(2) : delete references to a file.</td></tr><tr><td valign="top"><a href="#unsetenv-2">unsetenv/2</a></td><td>unsetenv(3) : remove an environment variable.</td></tr><tr><td valign="top"><a href="#unshare-2">unshare/2</a></td><td>(Linux only) unshare(2) : allows creating a new namespace in
-the current process.</td></tr><tr><td valign="top"><a href="#write-3">write/3</a></td><td>write(2): writes a buffer to a file descriptor and returns the
+the current process.</td></tr><tr><td valign="top"><a href="#waitpid-3">waitpid/3</a></td><td>waitpid(2) : wait for child process.</td></tr><tr><td valign="top"><a href="#write-3">write/3</a></td><td>write(2): writes a buffer to a file descriptor and returns the
 number of bytes written.</td></tr></table>
 
 
@@ -1350,6 +1360,27 @@ unshare(2) lets you make a new namespace without calling clone(2):
 ```
   % The port is now running in a namespace without network access.
   ok = prx:unshare(Task, [clone_newnet]).
+```
+
+<a name="waitpid-3"></a>
+
+### waitpid/3 ###
+
+<pre><code>
+waitpid(Task :: <a href="#type-task">task()</a>,Arg1 :: <a href="#type-pid_t">pid_t()</a>,Arg2 :: <a href="#type-int32_t">int32_t()</a> | [<a href="#type-constant">constant()</a>]) -&gt;{ok, <a href="#type-pid_t">pid_t()</a>, <a href="#type-int32_t">int32_t()</a>, [<a href="#type-waitstatus">waitstatus()</a>]} |{error, <a href="#type-posix">posix()</a>}
+</code></pre>
+
+waitpid(2) : wait for child process
+
+To use waitpid/3, disable handling of child processes by the event
+loop:
+
+```
+  {ok, sig_dfl} = prx:sigaction(Task, sigchld, sig_catch),
+  {ok, Child} = prx:fork(Task),
+  Pid = prx:getpid(Child),
+  ok = prx:exit(Child, 2),
+  {ok, Pid, _, [{exit_status, 2}]} = prx:waitpid(Task, Pid, [wnohang]).
 ```
 
 <a name="write-3"></a>
