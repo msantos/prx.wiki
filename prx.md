@@ -218,7 +218,8 @@ waitstatus() = {exit_status, <a href="#type-int32_t">int32_t()</a>} |{termsig, a
 ## Function Index ##
 
 
-<table width="100%" border="1" cellspacing="0" cellpadding="2" summary="function index"><tr><td valign="top"><a href="#atexit-2">atexit/2</a></td><td>Register a function to be called at task termination.</td></tr><tr><td valign="top"><a href="#call-3">call/3</a></td><td>Make a synchronous call into the port driver.</td></tr><tr><td valign="top"><a href="#cap_enter-1">cap_enter/1</a></td><td>(FreeBSD only) cap_enter(2) : put process into capability mode.</td></tr><tr><td valign="top"><a href="#cap_fcntls_limit-3">cap_fcntls_limit/3</a></td><td>(FreeBSD only) cap_fcntls_limit(2) : set allowed fnctl(2)
+<table width="100%" border="1" cellspacing="0" cellpadding="2" summary="function index"><tr><td valign="top"><a href="#atexit-2">atexit/2</a></td><td>Register a function to be called at task termination.</td></tr><tr><td valign="top"><a href="#call-3">call/3</a></td><td>Make a synchronous call into the port driver.</td></tr><tr><td valign="top"><a href="#cap_enter-1">cap_enter/1</a></td><td>(FreeBSD only) cap_enter(2) : put process into capability mode.</td></tr><tr><td valign="top"><a href="#cap_fcntls_get-2">cap_fcntls_get/2</a></td><td>(FreeBSD only) cap_fcntls_get(2) : get allowed fnctl(2)
+commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_fcntls_limit-3">cap_fcntls_limit/3</a></td><td>(FreeBSD only) cap_fcntls_limit(2) : set allowed fnctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_getmode-1">cap_getmode/1</a></td><td>(FreeBSD only) cap_getmode(2) : returns capability mode status
 of process:
 <pre>   0 : false
@@ -292,6 +293,17 @@ cap_enter(Task :: <a href="#type-task">task()</a>) -&gt; ok | {error, <a href="#
 </code></pre>
 
 (FreeBSD only) cap_enter(2) : put process into capability mode
+
+<a name="cap_fcntls_get-2"></a>
+
+### cap_fcntls_get/2 ###
+
+<pre><code>
+cap_fcntls_get(Task :: <a href="#type-task">task()</a>, Arg1 :: <a href="#type-fd">fd()</a>) -&gt;{ok, <a href="#type-int32_t">int32_t()</a>} | {error, <a href="#type-posix">posix()</a>}
+</code></pre>
+
+(FreeBSD only) cap_fcntls_get(2) : get allowed fnctl(2)
+commands on file descriptor
 
 <a name="cap_fcntls_limit-3"></a>
 
