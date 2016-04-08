@@ -551,6 +551,15 @@ flag to open:
   ok = prx:fexecve(Task, FD, ["-al"], ["FOO=123"]).
 ```
 
+Linux and FreeBSD only. Linux requires an environment be set unlike
+with execve(2). The environment can be empty:
+
+```
+  % Environment required on Linux
+  ok = prx:fexecve(Task, FD, ["-al"], [""]),
+  [<<>>] = prx:environ(Task).
+```
+
 <a name="fork-0"></a>
 
 ### fork/0 ###
