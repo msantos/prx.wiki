@@ -1415,7 +1415,13 @@ sudo(Exec :: string()) -&gt; ok
 
 Convenience function to fork a privileged process in the shell
 
-Allows specifying the command.
+Allows specifying the command. For example, on OpenBSD:
+
+```
+  prx:sudo("doas"),
+  {ok, Task} = prx:fork(),
+  0 = prx:getuid(Task).
+```
 
 <a name="task-4"></a>
 
