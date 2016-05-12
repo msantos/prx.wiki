@@ -28,7 +28,17 @@ config() = {init,fun((<a href="prx.md#type-task">prx:task()</a>) -&gt; {ok, <a h
 
 
 <pre><code>
-op() = {function(), list()} |{module(), function(), list()} |{state, module(), function(), list()}
+op() = {function(), list()} |{module(), function(), list()} |{module(), function(), list(), [<a href="#type-option">option()</a>]}
+</code></pre>
+
+
+
+
+### <a name="type-option">option()</a> ###
+
+
+<pre><code>
+option() = state | errexit | {state, boolean()} | {errexit, boolean()}
 </code></pre>
 
 <a name="index"></a>
