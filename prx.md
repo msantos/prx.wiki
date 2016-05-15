@@ -1108,7 +1108,7 @@ readdir(3) : retrieve list of objects in a directory
 ### replace_process_image/1 ###
 
 <pre><code>
-replace_process_image(Task :: <a href="#type-task">task()</a>) -&gt; ok | {error, eacces}
+replace_process_image(Task :: <a href="#type-task">task()</a>) -&gt; ok | {error, <a href="#type-posix">posix()</a>}
 </code></pre>
 
 Replace the port process image using execve(2)/fexecve(2)
