@@ -1160,7 +1160,7 @@ rmdir(2) : delete a directory
 ### select/5 ###
 
 <pre><code>
-select(Task::<a href="#type-task">task()</a>, Readfds::[<a href="#type-fd">fd()</a>], Writefds::[<a href="#type-fd">fd()</a>], Exceptfds::[<a href="#type-fd">fd()</a>], Timeout::&lt;&lt;&gt;&gt; | #{sec =&gt; <a href="#type-int64_t">int64_t()</a>, usec =&gt; <a href="#type-int64_t">int64_t()</a>}) -&gt; {ok, [<a href="#type-fd">fd()</a>], [<a href="#type-fd">fd()</a>], [<a href="#type-fd">fd()</a>]} | {error, <a href="#type-posix">posix()</a>}
+select(Task::<a href="#type-task">task()</a>, Readfds::[<a href="#type-fd">fd()</a>], Writefds::[<a href="#type-fd">fd()</a>], Exceptfds::[<a href="#type-fd">fd()</a>], Timeout::infinity | #{sec =&gt; <a href="#type-int64_t">int64_t()</a>, usec =&gt; <a href="#type-int64_t">int64_t()</a>}) -&gt; {ok, [<a href="#type-fd">fd()</a>], [<a href="#type-fd">fd()</a>], [<a href="#type-fd">fd()</a>]} | {error, <a href="#type-posix">posix()</a>}
 </code></pre>
 <br />
 
@@ -1171,7 +1171,7 @@ a timeout is reached or interrupted by a signal.
 
 The Timeout value may be:
 
-* an empty binary (`<<>>`) signifying no value (block forever)
+* `infinity` (block forever)
 
 * a map with these fields:
 
