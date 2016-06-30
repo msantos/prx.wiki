@@ -1379,20 +1379,22 @@ sh(Task :: <a href="#type-task">task()</a>, Cmd :: iodata()) -&gt; binary() | {e
 ### sigaction/3 ###
 
 <pre><code>
-sigaction(Task :: <a href="#type-task">task()</a>, Arg1 :: <a href="#type-constant">constant()</a>, Arg2 :: atom()) -&gt;{ok, atom()} | {error, <a href="#type-posix">posix()</a>}
+sigaction(Task :: <a href="#type-task">task()</a>,Arg1 :: <a href="#type-constant">constant()</a>,Arg2 :: atom() | &lt;&lt;&gt;&gt;) -&gt;{ok, atom()} | {error, <a href="#type-posix">posix()</a>}
 </code></pre>
 
 sigaction(2) : set process behaviour for signals
 
-* sig_dfl : uses the default behaviour for the signal
+* `sig_dfl` : uses the default behaviour for the signal
 
-* sig_ign : ignores the signal
+* `sig_ign` : ignores the signal
 
-* sig_info : catches the signal and sends the controlling Erlang
+* `sig_info` : catches the signal and sends the controlling Erlang
 process an event, {signal, atom(), Info}
 
 'Info' is a binary containing the siginfo_t
 structure. See sigaction(2) for details.
+
+* `<<>>` : retrieve current handler for signal
 
 Multiple caught signals of the same type may be reported as one event.
 
