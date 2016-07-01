@@ -1241,8 +1241,9 @@ setns(Task :: <a href="#type-task">task()</a>, Arg1 :: iodata()) -&gt; ok | {err
 A process namespace is represented as a path in the /proc
 filesystem. The path is `/proc/<pid>/ns/<ns>`, where:
 
-pid = the system PID
-ns = a file representing the namespace
+* `pid` = the system PID
+
+* `ns` = a file representing the namespace
 
 The available namespaces is dependent on the kernel version. You
 can see which are supported by running:
