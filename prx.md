@@ -1169,11 +1169,17 @@ The Timeout value may be:
 
 * `infinity` (block forever)
 
-* a map with these fields:
+* a map containing:
 
 ```
     sec : number of seconds to wait
     usec : number of microseconds to wait
+```
+
+For example:
+
+```
+  {ok,[],[],[]} = prx:select(Task, [], [], [], #{sec => 10, usec => 100}).
 ```
 
 
