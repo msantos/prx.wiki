@@ -221,9 +221,7 @@ waitstatus() = {exit_status, <a href="#type-int32_t">int32_t()</a>} |{termsig, a
 <table width="100%" border="1" cellspacing="0" cellpadding="2" summary="function index"><tr><td valign="top"><a href="#atexit-2">atexit/2</a></td><td>Register a function to be called at task termination.</td></tr><tr><td valign="top"><a href="#call-3">call/3</a></td><td>Make a synchronous call into the port driver.</td></tr><tr><td valign="top"><a href="#call_state-3">call_state/3</a></td><td></td></tr><tr><td valign="top"><a href="#cap_enter-1">cap_enter/1</a></td><td>(FreeBSD only) cap_enter(2) : put process into capability mode.</td></tr><tr><td valign="top"><a href="#cap_fcntls_get-2">cap_fcntls_get/2</a></td><td>(FreeBSD only) cap_fcntls_get(2) : get allowed fnctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_fcntls_limit-3">cap_fcntls_limit/3</a></td><td>(FreeBSD only) cap_fcntls_limit(2) : set allowed fnctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_getmode-1">cap_getmode/1</a></td><td>(FreeBSD only) cap_getmode(2) : returns capability mode status
-of process:
-<pre>   0 : false
-   1 : true</pre></td></tr><tr><td valign="top"><a href="#cap_ioctls_limit-3">cap_ioctls_limit/3</a></td><td>(FreeBSD only) cap_ioctls_limit(2) : set allowed ioctl(2)
+of process.</td></tr><tr><td valign="top"><a href="#cap_ioctls_limit-3">cap_ioctls_limit/3</a></td><td>(FreeBSD only) cap_ioctls_limit(2) : set allowed ioctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_rights_limit-3">cap_rights_limit/3</a></td><td>(FreeBSD only) cap_rights_limit(2) : set allowed rights(4)
 of file descriptor.</td></tr><tr><td valign="top"><a href="#chdir-2">chdir/2</a></td><td>chdir(2) : change process current working directory.</td></tr><tr><td valign="top"><a href="#child-2">child/2</a></td><td>retrieve process info for forked processes.</td></tr><tr><td valign="top"><a href="#children-1">children/1</a></td><td>Returns the list of child PIDs for this process.</td></tr><tr><td valign="top"><a href="#chmod-3">chmod/3</a></td><td>chmod(2) : change file permissions.</td></tr><tr><td valign="top"><a href="#chown-4">chown/4</a></td><td>chown(2) : change file ownership.</td></tr><tr><td valign="top"><a href="#chroot-2">chroot/2</a></td><td>chroot(2) : change root directory.</td></tr><tr><td valign="top"><a href="#clearenv-1">clearenv/1</a></td><td>clearenv(3) : zero process environment.</td></tr><tr><td valign="top"><a href="#clone-2">clone/2</a></td><td>(Linux only) clone(2) : create a new process.</td></tr><tr><td valign="top"><a href="#close-2">close/2</a></td><td>close(2) : close a file descriptor.</td></tr><tr><td valign="top"><a href="#cmd-2">cmd/2</a></td><td></td></tr><tr><td valign="top"><a href="#drv-1">drv/1</a></td><td></td></tr><tr><td valign="top"><a href="#environ-1">environ/1</a></td><td>environ(7) : return the process environment variables.</td></tr><tr><td valign="top"><a href="#eof-2">eof/2</a></td><td>close stdin of child process.</td></tr><tr><td valign="top"><a href="#eof-3">eof/3</a></td><td>close stdin, stdout or stderr of child process.</td></tr><tr><td valign="top"><a href="#execed-1">execed/1</a></td><td>test if the task has called exec(2).</td></tr><tr><td valign="top"><a href="#execve-3">execve/3</a></td><td>execve(2) : replace the process image, specifying the environment
 for the new process image.</td></tr><tr><td valign="top"><a href="#execvp-2">execvp/2</a></td><td>execvp(2) : replace the current process image using the search path.</td></tr><tr><td valign="top"><a href="#exit-2">exit/2</a></td><td>exit(3) : cause the child process to exit.</td></tr><tr><td valign="top"><a href="#fcntl-3">fcntl/3</a></td><td>fcntl(2) : perform operation on a file descriptor.</td></tr><tr><td valign="top"><a href="#fcntl-4">fcntl/4</a></td><td>fcntl(2) : perform operation on a file descriptor with argument.</td></tr><tr><td valign="top"><a href="#fexecve-4">fexecve/4</a></td><td>fexecve(2) : replace the process image, specifying the environment
@@ -332,12 +330,10 @@ cap_getmode(Task :: <a href="#type-task">task()</a>) -&gt; {ok, 0 | 1} | {error,
 </code></pre>
 
 (FreeBSD only) cap_getmode(2) : returns capability mode status
-of process:
+of process
 
-```
-   0 : false
-   1 : true
-```
+* `0` : false
+* `1` : true
 
 <a name="cap_ioctls_limit-3"></a>
 
@@ -1175,8 +1171,11 @@ The Timeout value may be:
 
 * a map with these fields:
 
-* sec : number of seconds to wait
-* usec : number of microseconds to wait
+```
+    sec : number of seconds to wait
+    usec : number of microseconds to wait
+```
+
 
 <a name="setenv-4"></a>
 
