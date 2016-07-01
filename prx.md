@@ -1543,7 +1543,7 @@ To use waitpid/3, disable handling of child processes by the event
 loop:
 
 ```
-  {ok, sig_dfl} = prx:sigaction(Task, sigchld, sig_catch),
+  {ok, sig_dfl} = prx:sigaction(Task, sigchld, sig_info),
   {ok, Child} = prx:fork(Task),
   Pid = prx:getpid(Child),
   ok = prx:exit(Child, 2),
