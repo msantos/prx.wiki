@@ -218,7 +218,7 @@ waitstatus() = {exit_status, <a href="#type-int32_t">int32_t()</a>} |{termsig, a
 ## Function Index ##
 
 
-<table width="100%" border="1" cellspacing="0" cellpadding="2" summary="function index"><tr><td valign="top"><a href="#atexit-2">atexit/2</a></td><td>Register a function to be called at task termination.</td></tr><tr><td valign="top"><a href="#call-3">call/3</a></td><td>Make a synchronous call into the port driver.</td></tr><tr><td valign="top"><a href="#call_state-3">call_state/3</a></td><td></td></tr><tr><td valign="top"><a href="#cap_enter-1">cap_enter/1</a></td><td>(FreeBSD only) cap_enter(2) : put process into capability mode.</td></tr><tr><td valign="top"><a href="#cap_fcntls_get-2">cap_fcntls_get/2</a></td><td>(FreeBSD only) cap_fcntls_get(2) : get allowed fnctl(2)
+<table width="100%" border="1" cellspacing="0" cellpadding="2" summary="function index"><tr><td valign="top"><a href="#atexit-2">atexit/2</a></td><td>Register a function to be called at task termination.</td></tr><tr><td valign="top"><a href="#call-3">call/3</a></td><td>Make a synchronous call into the port driver.</td></tr><tr><td valign="top"><a href="#cap_enter-1">cap_enter/1</a></td><td>(FreeBSD only) cap_enter(2) : put process into capability mode.</td></tr><tr><td valign="top"><a href="#cap_fcntls_get-2">cap_fcntls_get/2</a></td><td>(FreeBSD only) cap_fcntls_get(2) : get allowed fnctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_fcntls_limit-3">cap_fcntls_limit/3</a></td><td>(FreeBSD only) cap_fcntls_limit(2) : set allowed fnctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_getmode-1">cap_getmode/1</a></td><td>(FreeBSD only) cap_getmode(2) : returns capability mode status
 of process.</td></tr><tr><td valign="top"><a href="#cap_ioctls_limit-3">cap_ioctls_limit/3</a></td><td>(FreeBSD only) cap_ioctls_limit(2) : set allowed ioctl(2)
@@ -282,12 +282,6 @@ For example, to directly call `alcove:execve/5`:
   call(Task, execve,
    ["/bin/ls", ["/bin/ls", "-al"], ["HOME=/home/foo"]])
 ```
-
-<a name="call_state-3"></a>
-
-### call_state/3 ###
-
-`call_state(X1, From, State) -> any()`
 
 <a name="cap_enter-1"></a>
 
@@ -1162,7 +1156,7 @@ select(Task::<a href="#type-task">task()</a>, Readfds::[<a href="#type-fd">fd()<
 
 select(2) : poll a list of file descriptor for events
 
-select/6 will block until an event occurs on a file descriptor,
+select/5 will block until an event occurs on a file descriptor,
 a timeout is reached or interrupted by a signal.
 
 The Timeout value may be:
@@ -1395,7 +1389,7 @@ sigaction(2) : set process behaviour for signals
 * `sig_ign` : ignores the signal
 
 * `sig_info` : catches the signal and sends the controlling Erlang
-process an event, {signal, atom(), Info}
+process an event: `{signal, atom(), Info}`
 
 'Info' is a binary containing the siginfo_t
 structure. See sigaction(2) for details.
