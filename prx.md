@@ -1412,8 +1412,6 @@ socket(2) : retrieve file descriptor for communication endpoint
   {ok, FD} = prx:socket(Task, af_inet, sock_stream, 0).
 ```
 
-Multiple caught signals of the same type may be reported as one event.
-
 <a name="start_link-1"></a>
 
 ### start_link/1 ###
