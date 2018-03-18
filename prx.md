@@ -5,7 +5,7 @@
 * [Function Index](#index)
 * [Function Details](#functions)
 
-Copyright (c) 2015-2016 Michael Santos <michael.santos@gmail.com>
+Copyright (c) 2015-2017 Michael Santos <michael.santos@gmail.com>
 
 __Behaviours:__ [`gen_fsm`](gen_fsm.md).
 
@@ -224,7 +224,8 @@ commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_getmode
 of process.</td></tr><tr><td valign="top"><a href="#cap_ioctls_limit-3">cap_ioctls_limit/3</a></td><td>(FreeBSD only) cap_ioctls_limit(2) : set allowed ioctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_rights_limit-3">cap_rights_limit/3</a></td><td>(FreeBSD only) cap_rights_limit(2) : set allowed rights(4)
 of file descriptor.</td></tr><tr><td valign="top"><a href="#chdir-2">chdir/2</a></td><td>chdir(2) : change process current working directory.</td></tr><tr><td valign="top"><a href="#child-2">child/2</a></td><td>retrieve process info for forked processes.</td></tr><tr><td valign="top"><a href="#children-1">children/1</a></td><td>Returns the list of child PIDs for this process.</td></tr><tr><td valign="top"><a href="#chmod-3">chmod/3</a></td><td>chmod(2) : change file permissions.</td></tr><tr><td valign="top"><a href="#chown-4">chown/4</a></td><td>chown(2) : change file ownership.</td></tr><tr><td valign="top"><a href="#chroot-2">chroot/2</a></td><td>chroot(2) : change root directory.</td></tr><tr><td valign="top"><a href="#clearenv-1">clearenv/1</a></td><td>clearenv(3) : zero process environment.</td></tr><tr><td valign="top"><a href="#clone-2">clone/2</a></td><td>(Linux only) clone(2) : create a new process.</td></tr><tr><td valign="top"><a href="#close-2">close/2</a></td><td>close(2) : close a file descriptor.</td></tr><tr><td valign="top"><a href="#cmd-2">cmd/2</a></td><td></td></tr><tr><td valign="top"><a href="#drv-1">drv/1</a></td><td></td></tr><tr><td valign="top"><a href="#environ-1">environ/1</a></td><td>environ(7) : return the process environment variables.</td></tr><tr><td valign="top"><a href="#eof-2">eof/2</a></td><td>close stdin of child process.</td></tr><tr><td valign="top"><a href="#eof-3">eof/3</a></td><td>close stdin, stdout or stderr of child process.</td></tr><tr><td valign="top"><a href="#execed-1">execed/1</a></td><td>test if the task has called exec(2).</td></tr><tr><td valign="top"><a href="#execve-3">execve/3</a></td><td>execve(2) : replace the process image, specifying the environment
-for the new process image.</td></tr><tr><td valign="top"><a href="#execvp-2">execvp/2</a></td><td>execvp(2) : replace the current process image using the search path.</td></tr><tr><td valign="top"><a href="#exit-2">exit/2</a></td><td>exit(3) : cause the child process to exit.</td></tr><tr><td valign="top"><a href="#fcntl-3">fcntl/3</a></td><td>fcntl(2) : perform operation on a file descriptor.</td></tr><tr><td valign="top"><a href="#fcntl-4">fcntl/4</a></td><td>fcntl(2) : perform operation on a file descriptor with argument.</td></tr><tr><td valign="top"><a href="#fexecve-4">fexecve/4</a></td><td>fexecve(2) : replace the process image, specifying the environment
+for the new process image.</td></tr><tr><td valign="top"><a href="#execve-4">execve/4</a></td><td>execve(2) : replace the process image, specifying the environment
+for the new process image.</td></tr><tr><td valign="top"><a href="#execvp-2">execvp/2</a></td><td>execvp(2) : replace the current process image using the search path.</td></tr><tr><td valign="top"><a href="#execvp-3">execvp/3</a></td><td>execvp(2) : replace the current process image using the search path.</td></tr><tr><td valign="top"><a href="#exit-2">exit/2</a></td><td>exit(3) : cause the child process to exit.</td></tr><tr><td valign="top"><a href="#fcntl-3">fcntl/3</a></td><td>fcntl(2) : perform operation on a file descriptor.</td></tr><tr><td valign="top"><a href="#fcntl-4">fcntl/4</a></td><td>fcntl(2) : perform operation on a file descriptor with argument.</td></tr><tr><td valign="top"><a href="#fexecve-4">fexecve/4</a></td><td>fexecve(2) : replace the process image, specifying the environment
 for the new process image, using a previously opened file descriptor.</td></tr><tr><td valign="top"><a href="#fork-0">fork/0</a></td><td>fork(2) : create a new system process.</td></tr><tr><td valign="top"><a href="#fork-1">fork/1</a></td><td>fork(2) : create a child process.</td></tr><tr><td valign="top"><a href="#forkchain-1">forkchain/1</a></td><td></td></tr><tr><td valign="top"><a href="#getcwd-1">getcwd/1</a></td><td>getcwd(3) : return the current working directory.</td></tr><tr><td valign="top"><a href="#getenv-2">getenv/2</a></td><td>getenv(3) : retrieve an environment variable.</td></tr><tr><td valign="top"><a href="#getgid-1">getgid/1</a></td><td>getgid(2) : retrieve the processes' group ID.</td></tr><tr><td valign="top"><a href="#getgroups-1">getgroups/1</a></td><td>getgroups(2) : retrieve the list of supplementary groups.</td></tr><tr><td valign="top"><a href="#gethostname-1">gethostname/1</a></td><td>gethostname(2) : retrieve the system hostname.</td></tr><tr><td valign="top"><a href="#getpgrp-1">getpgrp/1</a></td><td>getpgrp(2) : retrieve the process group.</td></tr><tr><td valign="top"><a href="#getpid-1">getpid/1</a></td><td>getpid(2) : retrieve the system PID of the process.</td></tr><tr><td valign="top"><a href="#getpriority-3">getpriority/3</a></td><td>getpriority(2) : retrieve scheduling priority of process,
 process group or user.</td></tr><tr><td valign="top"><a href="#getresgid-1">getresgid/1</a></td><td>getresgid(2) : get real, effective and saved group ID.</td></tr><tr><td valign="top"><a href="#getresuid-1">getresuid/1</a></td><td>getresuid(2) : get real, effective and saved user ID.</td></tr><tr><td valign="top"><a href="#getrlimit-2">getrlimit/2</a></td><td>getrlimit(2) : retrieve the resource limits for a process.</td></tr><tr><td valign="top"><a href="#getsid-2">getsid/2</a></td><td>getsid(2) : retrieve the session ID.</td></tr><tr><td valign="top"><a href="#getuid-1">getuid/1</a></td><td>getuid(2) : returns the process user ID.</td></tr><tr><td valign="top"><a href="#ioctl-4">ioctl/4</a></td><td>ioctl(2) : control device.</td></tr><tr><td valign="top"><a href="#jail-2">jail/2</a></td><td>(FreeBSD only) jail(2) : restrict the current process in a system jail.</td></tr><tr><td valign="top"><a href="#kill-3">kill/3</a></td><td>kill(2) : terminate a process.</td></tr><tr><td valign="top"><a href="#lseek-4">lseek/4</a></td><td>lseek(2) : set file offset for read/write.</td></tr><tr><td valign="top"><a href="#mkdir-3">mkdir/3</a></td><td>mkdir(2) : create a directory.</td></tr><tr><td valign="top"><a href="#mkfifo-3">mkfifo/3</a></td><td>mkfifo(3) : create a named pipe.</td></tr><tr><td valign="top"><a href="#mount-6">mount/6</a></td><td>mount(2) : mount a filesystem, Linux style.</td></tr><tr><td valign="top"><a href="#mount-7">mount/7</a></td><td>(Solaris only) mount(2) : mount a filesystem.</td></tr><tr><td valign="top"><a href="#open-3">open/3</a></td><td>open(2) : returns a file descriptor associated with a file.</td></tr><tr><td valign="top"><a href="#open-4">open/4</a></td><td>open(2) : create a file, specifying permissions.</td></tr><tr><td valign="top"><a href="#pidof-1">pidof/1</a></td><td>retrieves the system PID of the process similar to getpid(2).</td></tr><tr><td valign="top"><a href="#pivot_root-3">pivot_root/3</a></td><td>(Linux only) pivot_root(2) : change the root filesystem.</td></tr><tr><td valign="top"><a href="#pledge-3">pledge/3</a></td><td>(OpenBSD only) pledge(2) : restrict system operations
 <pre>  prx:pledge(Task, "stdio proc exec", [])</pre></td></tr><tr><td valign="top"><a href="#prctl-6">prctl/6</a></td><td>(Linux only) prctl(2) : operations on a process.</td></tr><tr><td valign="top"><a href="#ptrace-5">ptrace/5</a></td><td>(Linux only) ptrace(2) : trace processes.</td></tr><tr><td valign="top"><a href="#read-3">read/3</a></td><td>read(2) : read bytes from a file descriptor.</td></tr><tr><td valign="top"><a href="#readdir-2">readdir/2</a></td><td>readdir(3) : retrieve list of objects in a directory.</td></tr><tr><td valign="top"><a href="#replace_process_image-1">replace_process_image/1</a></td><td>Replace the port process image using execve(2)/fexecve(2).</td></tr><tr><td valign="top"><a href="#replace_process_image-3">replace_process_image/3</a></td><td>Replace the port process image using execve(2)/fexecve(2).</td></tr><tr><td valign="top"><a href="#rmdir-2">rmdir/2</a></td><td>rmdir(2) : delete a directory.</td></tr><tr><td valign="top"><a href="#select-5">select/5</a></td><td>select(2) : poll a list of file descriptor for events.</td></tr><tr><td valign="top"><a href="#setenv-4">setenv/4</a></td><td>setenv(3) : set an environment variable.</td></tr><tr><td valign="top"><a href="#setgid-2">setgid/2</a></td><td>setgid(2) : set the GID of the process.</td></tr><tr><td valign="top"><a href="#setgroups-2">setgroups/2</a></td><td>setgroups(2) : set the supplementary groups of the process.</td></tr><tr><td valign="top"><a href="#sethostname-2">sethostname/2</a></td><td>sethostname(2) : set the system hostname.</td></tr><tr><td valign="top"><a href="#setns-2">setns/2</a></td><td>(Linux only) setns(2) : attach to a namespace.</td></tr><tr><td valign="top"><a href="#setns-3">setns/3</a></td><td>(Linux only) setns(2) : attach to a namespace, specifying
@@ -525,6 +526,23 @@ execve(Task :: <a href="#type-task">task()</a>, Argv :: [iodata()], Env :: [ioda
 execve(2) : replace the process image, specifying the environment
 for the new process image.
 
+<a name="execve-4"></a>
+
+### execve/4 ###
+
+<pre><code>
+execve(Task :: <a href="#type-task">task()</a>,Arg0 :: iodata(),Argv :: [iodata()],Env :: [iodata()]) -&gt;ok | {error, <a href="#type-posix">posix()</a>}
+</code></pre>
+
+execve(2) : replace the process image, specifying the environment
+for the new process image.
+
+Allows setting the command name in the process list:
+
+```
+  prx:execve(Task, "/bin/cat", ["name-in-process-list", "-n"], ["VAR=1"])
+```
+
 <a name="execvp-2"></a>
 
 ### execvp/2 ###
@@ -534,6 +552,22 @@ execvp(Task :: <a href="#type-task">task()</a>, Argv :: [iodata()]) -&gt;ok | {e
 </code></pre>
 
 execvp(2) : replace the current process image using the search path
+
+<a name="execvp-3"></a>
+
+### execvp/3 ###
+
+<pre><code>
+execvp(Task :: <a href="#type-task">task()</a>, Arg0 :: iodata(), Argv :: [iodata()]) -&gt;ok | {error, <a href="#type-posix">posix()</a>}
+</code></pre>
+
+execvp(2) : replace the current process image using the search path
+
+Allows setting the command name in the process list:
+
+```
+  prx:execvp(Task, "cat", ["name-in-process-list", "-n"])
+```
 
 <a name="exit-2"></a>
 
@@ -825,25 +859,26 @@ getuid(2) : returns the process user ID
 ### ioctl/4 ###
 
 <pre><code>
-ioctl(Task :: <a href="#type-task">task()</a>,Arg1 :: <a href="#type-fd">fd()</a>,Arg2 :: <a href="#type-constant">constant()</a>,Arg3 :: <a href="#type-cstruct">cstruct()</a>) -&gt;{ok, integer(), iodata()} | {error, <a href="#type-posix">posix()</a>}
+ioctl(Task::<a href="#type-task">task()</a>, Arg1::<a href="#type-fd">fd()</a>, Arg2::<a href="#type-constant">constant()</a>, Arg3::<a href="#type-cstruct">cstruct()</a>) -&gt; {ok, #{return_value =&gt; integer(), arg =&gt; iodata()}} | {error, <a href="#type-posix">posix()</a>}
 </code></pre>
+<br />
 
 ioctl(2) : control device
 
 Controls a device using a file descriptor previously obtained
-using open/5.
+using open/4.
 
 Argp can be either a binary or a list represention of a C
-struct. See prctl/7 below for a description of the list elements.
+struct. See prctl/6 below for a description of the list elements.
 
-On success, ioctl/5 returns a 3-tuple:
+On success, ioctl/4 returns a 2-tuple containing a map. The map keys are:
 
-Result: an integer equal to the return value of the ioctl.
+return_value: an integer equal to the return value of the ioctl.
 
-Usually 0 but some ioctl's may use the return value as the
-output parameter.
+Usually 0, however some ioctl's on Linux use the return
+value as the output parameter.
 
-Bin: the value depends on the type of the input parameter Argp.
+arg: the value depends on the type of the input parameter Argp.
 
 cstruct: contains the contents of the memory pointed to by Argp
 
@@ -854,7 +889,7 @@ An example of creating a tap device in a net namespace on Linux:
 ```
   {ok, Child} = prx:clone(Task, [clone_newnet]),
   {ok, FD} = prx:open(Child, "/dev/net/tun", [o_rdwr], 0),
-  {ok, 0, <<"tap", N, _/binary>>} = prx:ioctl(Child, FD,
+  {ok, #{return_value = 0, arg = <<"tap", N, _/binary>>}} = prx:ioctl(Child, FD,
       tunsetiff, <<
       0:(16*8), % generate a tuntap device name
       (16#0002 bor 16#1000):2/native-unsigned-integer-unit:8, % IFF_TAP, IFF_NO_PI
@@ -1349,6 +1384,7 @@ setproctitle(Task :: <a href="#type-task">task()</a>, Name :: iodata()) -&gt; ok
 
 setproctitle(3) : set the process title
 
+?PRX_CALL(Task, prctl, [pr_set_name, maybe_binary(Name), 0,0,0]),
 Uses prctl(2) on Linux.
 
 <a name="setresgid-4"></a>
