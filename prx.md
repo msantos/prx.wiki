@@ -5,9 +5,9 @@
 * [Function Index](#index)
 * [Function Details](#functions)
 
-Copyright (c) 2015-2017 Michael Santos <michael.santos@gmail.com>
+Copyright (c) 2015-2018 Michael Santos <michael.santos@gmail.com>
 
-__Behaviours:__ [`gen_fsm`](gen_fsm.md).
+__Behaviours:__ [`gen_statem`](gen_statem.md).
 
 <a name="types"></a>
 
@@ -218,7 +218,7 @@ waitstatus() = {exit_status, <a href="#type-int32_t">int32_t()</a>} |{termsig, a
 ## Function Index ##
 
 
-<table width="100%" border="1" cellspacing="0" cellpadding="2" summary="function index"><tr><td valign="top"><a href="#atexit-2">atexit/2</a></td><td>Register a function to be called at task termination.</td></tr><tr><td valign="top"><a href="#call-3">call/3</a></td><td>Make a synchronous call into the port driver.</td></tr><tr><td valign="top"><a href="#cap_enter-1">cap_enter/1</a></td><td>(FreeBSD only) cap_enter(2) : put process into capability mode.</td></tr><tr><td valign="top"><a href="#cap_fcntls_get-2">cap_fcntls_get/2</a></td><td>(FreeBSD only) cap_fcntls_get(2) : get allowed fnctl(2)
+<table width="100%" border="1" cellspacing="0" cellpadding="2" summary="function index"><tr><td valign="top"><a href="#atexit-2">atexit/2</a></td><td>Register a function to be called at task termination.</td></tr><tr><td valign="top"><a href="#call-3">call/3</a></td><td>Make a synchronous call into the port driver.</td></tr><tr><td valign="top"><a href="#callback_mode-0">callback_mode/0</a></td><td></td></tr><tr><td valign="top"><a href="#cap_enter-1">cap_enter/1</a></td><td>(FreeBSD only) cap_enter(2) : put process into capability mode.</td></tr><tr><td valign="top"><a href="#cap_fcntls_get-2">cap_fcntls_get/2</a></td><td>(FreeBSD only) cap_fcntls_get(2) : get allowed fnctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_fcntls_limit-3">cap_fcntls_limit/3</a></td><td>(FreeBSD only) cap_fcntls_limit(2) : set allowed fnctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_getmode-1">cap_getmode/1</a></td><td>(FreeBSD only) cap_getmode(2) : returns capability mode status
 of process.</td></tr><tr><td valign="top"><a href="#cap_ioctls_limit-3">cap_ioctls_limit/3</a></td><td>(FreeBSD only) cap_ioctls_limit(2) : set allowed ioctl(2)
@@ -283,6 +283,12 @@ For example, to directly call `alcove:execve/5`:
   call(Task, execve,
    ["/bin/ls", ["/bin/ls", "-al"], ["HOME=/home/foo"]])
 ```
+
+<a name="callback_mode-0"></a>
+
+### callback_mode/0 ###
+
+`callback_mode() -> any()`
 
 <a name="cap_enter-1"></a>
 
