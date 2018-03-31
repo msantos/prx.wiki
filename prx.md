@@ -1569,13 +1569,17 @@ Allows specifying the command. For example, on OpenBSD:
 
 ### task/3 ###
 
-`task(Task, Ops, State) -> any()`
+<pre><code>
+task(Task :: <a href="#type-task">task()</a>,Ops :: [<a href="prx_task.md#type-op">prx_task:op()</a> | [<a href="prx_task.md#type-op">prx_task:op()</a>]],State :: any()) -&gt;{ok, <a href="#type-task">task()</a>} | {error, <a href="#type-posix">posix()</a>}
+</code></pre>
 
 <a name="task-4"></a>
 
 ### task/4 ###
 
-`task(Task, Ops, State, Config) -> any()`
+<pre><code>
+task(Task :: <a href="#type-task">task()</a>,Ops :: [<a href="prx_task.md#type-op">prx_task:op()</a> | [<a href="prx_task.md#type-op">prx_task:op()</a>]],State :: any(),Config :: [<a href="prx_task.md#type-config">prx_task:config()</a>]) -&gt;{ok, <a href="#type-task">task()</a>} | {error, <a href="#type-posix">posix()</a>}
+</code></pre>
 
 <a name="umount-2"></a>
 
