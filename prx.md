@@ -16,21 +16,21 @@ __Behaviours:__ [`gen_statem`](gen_statem.md).
 
 
 
-### <a name="type-child">child()</a> ###
-
-
-<pre><code>
-child() = #{pid =&gt; <a href="#type-pid_t">pid_t()</a>, exec =&gt; boolean(), fdctl =&gt; <a href="#type-fd">fd()</a>, stdin =&gt; <a href="#type-fd">fd()</a>, stdout =&gt; <a href="#type-fd">fd()</a>, stderr =&gt; <a href="#type-fd">fd()</a>}
-</code></pre>
-
-
-
-
 ### <a name="type-constant">constant()</a> ###
 
 
 <pre><code>
 constant() = atom() | integer()
+</code></pre>
+
+
+
+
+### <a name="type-cpid">cpid()</a> ###
+
+
+<pre><code>
+cpid() = #{pid =&gt; <a href="#type-pid_t">pid_t()</a>, flowcontrol =&gt; <a href="#type-uint32_t">uint32_t()</a>, signaloneof =&gt; <a href="#type-uint32_t">uint32_t()</a>, exec =&gt; boolean(), fdctl =&gt; <a href="#type-fd">fd()</a>, stdin =&gt; <a href="#type-fd">fd()</a>, stdout =&gt; <a href="#type-fd">fd()</a>, stderr =&gt; <a href="#type-fd">fd()</a>}
 </code></pre>
 
 
@@ -121,6 +121,16 @@ pid_t() = <a href="#type-int32_t">int32_t()</a>
 
 <pre><code>
 posix() = <a href="alcove.md#type-posix">alcove:posix()</a>
+</code></pre>
+
+
+
+
+### <a name="type-prx_opt">prx_opt()</a> ###
+
+
+<pre><code>
+prx_opt() = maxchild |exit_status |maxforkdepth |termsig |flowcontrol |signaloneof
 </code></pre>
 
 
@@ -223,13 +233,14 @@ commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_fcntls_
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_getmode-1">cap_getmode/1</a></td><td>(FreeBSD only) cap_getmode(2) : returns capability mode status
 of process.</td></tr><tr><td valign="top"><a href="#cap_ioctls_limit-3">cap_ioctls_limit/3</a></td><td>(FreeBSD only) cap_ioctls_limit(2) : set allowed ioctl(2)
 commands on file descriptor.</td></tr><tr><td valign="top"><a href="#cap_rights_limit-3">cap_rights_limit/3</a></td><td>(FreeBSD only) cap_rights_limit(2) : set allowed rights(4)
-of file descriptor.</td></tr><tr><td valign="top"><a href="#chdir-2">chdir/2</a></td><td>chdir(2) : change process current working directory.</td></tr><tr><td valign="top"><a href="#child-2">child/2</a></td><td>retrieve process info for forked processes.</td></tr><tr><td valign="top"><a href="#children-1">children/1</a></td><td>Returns the list of child PIDs for this process.</td></tr><tr><td valign="top"><a href="#chmod-3">chmod/3</a></td><td>chmod(2) : change file permissions.</td></tr><tr><td valign="top"><a href="#chown-4">chown/4</a></td><td>chown(2) : change file ownership.</td></tr><tr><td valign="top"><a href="#chroot-2">chroot/2</a></td><td>chroot(2) : change root directory.</td></tr><tr><td valign="top"><a href="#clearenv-1">clearenv/1</a></td><td>clearenv(3) : zero process environment.</td></tr><tr><td valign="top"><a href="#clone-2">clone/2</a></td><td>(Linux only) clone(2) : create a new process.</td></tr><tr><td valign="top"><a href="#close-2">close/2</a></td><td>close(2) : close a file descriptor.</td></tr><tr><td valign="top"><a href="#cmd-2">cmd/2</a></td><td></td></tr><tr><td valign="top"><a href="#drv-1">drv/1</a></td><td></td></tr><tr><td valign="top"><a href="#environ-1">environ/1</a></td><td>environ(7) : return the process environment variables.</td></tr><tr><td valign="top"><a href="#eof-2">eof/2</a></td><td>close stdin of child process.</td></tr><tr><td valign="top"><a href="#eof-3">eof/3</a></td><td>close stdin, stdout or stderr of child process.</td></tr><tr><td valign="top"><a href="#execed-1">execed/1</a></td><td>test if the task has called exec(2).</td></tr><tr><td valign="top"><a href="#execve-3">execve/3</a></td><td>execve(2) : replace the process image, specifying the environment
+of file descriptor.</td></tr><tr><td valign="top"><a href="#chdir-2">chdir/2</a></td><td>chdir(2) : change process current working directory.</td></tr><tr><td valign="top"><a href="#chmod-3">chmod/3</a></td><td>chmod(2) : change file permissions.</td></tr><tr><td valign="top"><a href="#chown-4">chown/4</a></td><td>chown(2) : change file ownership.</td></tr><tr><td valign="top"><a href="#chroot-2">chroot/2</a></td><td>chroot(2) : change root directory.</td></tr><tr><td valign="top"><a href="#clearenv-1">clearenv/1</a></td><td>clearenv(3) : zero process environment.</td></tr><tr><td valign="top"><a href="#clone-2">clone/2</a></td><td>(Linux only) clone(2) : create a new process.</td></tr><tr><td valign="top"><a href="#close-2">close/2</a></td><td>close(2) : close a file descriptor.</td></tr><tr><td valign="top"><a href="#cmd-2">cmd/2</a></td><td></td></tr><tr><td valign="top"><a href="#cpid-1">cpid/1</a></td><td>Returns the list of child PIDs for this process.</td></tr><tr><td valign="top"><a href="#cpid-2">cpid/2</a></td><td>retrieve process info for forked processes.</td></tr><tr><td valign="top"><a href="#drv-1">drv/1</a></td><td></td></tr><tr><td valign="top"><a href="#environ-1">environ/1</a></td><td>environ(7) : return the process environment variables.</td></tr><tr><td valign="top"><a href="#eof-2">eof/2</a></td><td>close stdin of child process.</td></tr><tr><td valign="top"><a href="#eof-3">eof/3</a></td><td>close stdin, stdout or stderr of child process.</td></tr><tr><td valign="top"><a href="#execed-1">execed/1</a></td><td>test if the task has called exec(2).</td></tr><tr><td valign="top"><a href="#execve-3">execve/3</a></td><td>execve(2) : replace the process image, specifying the environment
 for the new process image.</td></tr><tr><td valign="top"><a href="#execve-4">execve/4</a></td><td>execve(2) : replace the process image, specifying the environment
 for the new process image.</td></tr><tr><td valign="top"><a href="#execvp-2">execvp/2</a></td><td>execvp(2) : replace the current process image using the search path.</td></tr><tr><td valign="top"><a href="#execvp-3">execvp/3</a></td><td>execvp(2) : replace the current process image using the search path.</td></tr><tr><td valign="top"><a href="#exit-2">exit/2</a></td><td>exit(3) : cause the child process to exit.</td></tr><tr><td valign="top"><a href="#fcntl-3">fcntl/3</a></td><td>fcntl(2) : perform operation on a file descriptor.</td></tr><tr><td valign="top"><a href="#fcntl-4">fcntl/4</a></td><td>fcntl(2) : perform operation on a file descriptor with argument.</td></tr><tr><td valign="top"><a href="#fexecve-4">fexecve/4</a></td><td>fexecve(2) : replace the process image, specifying the environment
-for the new process image, using a previously opened file descriptor.</td></tr><tr><td valign="top"><a href="#fork-0">fork/0</a></td><td>fork(2) : create a new system process.</td></tr><tr><td valign="top"><a href="#fork-1">fork/1</a></td><td>fork(2) : create a child process.</td></tr><tr><td valign="top"><a href="#forkchain-1">forkchain/1</a></td><td></td></tr><tr><td valign="top"><a href="#getcwd-1">getcwd/1</a></td><td>getcwd(3) : return the current working directory.</td></tr><tr><td valign="top"><a href="#getenv-2">getenv/2</a></td><td>getenv(3) : retrieve an environment variable.</td></tr><tr><td valign="top"><a href="#getgid-1">getgid/1</a></td><td>getgid(2) : retrieve the processes' group ID.</td></tr><tr><td valign="top"><a href="#getgroups-1">getgroups/1</a></td><td>getgroups(2) : retrieve the list of supplementary groups.</td></tr><tr><td valign="top"><a href="#gethostname-1">gethostname/1</a></td><td>gethostname(2) : retrieve the system hostname.</td></tr><tr><td valign="top"><a href="#getpgrp-1">getpgrp/1</a></td><td>getpgrp(2) : retrieve the process group.</td></tr><tr><td valign="top"><a href="#getpid-1">getpid/1</a></td><td>getpid(2) : retrieve the system PID of the process.</td></tr><tr><td valign="top"><a href="#getpriority-3">getpriority/3</a></td><td>getpriority(2) : retrieve scheduling priority of process,
+for the new process image, using a previously opened file descriptor.</td></tr><tr><td valign="top"><a href="#fork-0">fork/0</a></td><td>fork(2) : create a new system process.</td></tr><tr><td valign="top"><a href="#fork-1">fork/1</a></td><td>fork(2) : create a child process.</td></tr><tr><td valign="top"><a href="#forkchain-1">forkchain/1</a></td><td></td></tr><tr><td valign="top"><a href="#getcpid-2">getcpid/2</a></td><td>getcpid() : Get options for child process of prx control process.</td></tr><tr><td valign="top"><a href="#getcpid-3">getcpid/3</a></td><td>getcpid() : Retrieve attributes set by the prx control process
+for a child process.</td></tr><tr><td valign="top"><a href="#getcwd-1">getcwd/1</a></td><td>getcwd(3) : return the current working directory.</td></tr><tr><td valign="top"><a href="#getenv-2">getenv/2</a></td><td>getenv(3) : retrieve an environment variable.</td></tr><tr><td valign="top"><a href="#getgid-1">getgid/1</a></td><td>getgid(2) : retrieve the processes' group ID.</td></tr><tr><td valign="top"><a href="#getgroups-1">getgroups/1</a></td><td>getgroups(2) : retrieve the list of supplementary groups.</td></tr><tr><td valign="top"><a href="#gethostname-1">gethostname/1</a></td><td>gethostname(2) : retrieve the system hostname.</td></tr><tr><td valign="top"><a href="#getopt-2">getopt/2</a></td><td>getopt() : get options for the prx control process.</td></tr><tr><td valign="top"><a href="#getpgrp-1">getpgrp/1</a></td><td>getpgrp(2) : retrieve the process group.</td></tr><tr><td valign="top"><a href="#getpid-1">getpid/1</a></td><td>getpid(2) : retrieve the system PID of the process.</td></tr><tr><td valign="top"><a href="#getpriority-3">getpriority/3</a></td><td>getpriority(2) : retrieve scheduling priority of process,
 process group or user.</td></tr><tr><td valign="top"><a href="#getresgid-1">getresgid/1</a></td><td>getresgid(2) : get real, effective and saved group ID.</td></tr><tr><td valign="top"><a href="#getresuid-1">getresuid/1</a></td><td>getresuid(2) : get real, effective and saved user ID.</td></tr><tr><td valign="top"><a href="#getrlimit-2">getrlimit/2</a></td><td>getrlimit(2) : retrieve the resource limits for a process.</td></tr><tr><td valign="top"><a href="#getsid-2">getsid/2</a></td><td>getsid(2) : retrieve the session ID.</td></tr><tr><td valign="top"><a href="#getuid-1">getuid/1</a></td><td>getuid(2) : returns the process user ID.</td></tr><tr><td valign="top"><a href="#ioctl-4">ioctl/4</a></td><td>ioctl(2) : control device.</td></tr><tr><td valign="top"><a href="#jail-2">jail/2</a></td><td>(FreeBSD only) jail(2) : restrict the current process in a system jail.</td></tr><tr><td valign="top"><a href="#kill-3">kill/3</a></td><td>kill(2) : terminate a process.</td></tr><tr><td valign="top"><a href="#lseek-4">lseek/4</a></td><td>lseek(2) : set file offset for read/write.</td></tr><tr><td valign="top"><a href="#mkdir-3">mkdir/3</a></td><td>mkdir(2) : create a directory.</td></tr><tr><td valign="top"><a href="#mkfifo-3">mkfifo/3</a></td><td>mkfifo(3) : create a named pipe.</td></tr><tr><td valign="top"><a href="#mount-6">mount/6</a></td><td>mount(2) : mount a filesystem, Linux style.</td></tr><tr><td valign="top"><a href="#mount-7">mount/7</a></td><td>(Solaris only) mount(2) : mount a filesystem.</td></tr><tr><td valign="top"><a href="#open-3">open/3</a></td><td>open(2) : returns a file descriptor associated with a file.</td></tr><tr><td valign="top"><a href="#open-4">open/4</a></td><td>open(2) : create a file, specifying permissions.</td></tr><tr><td valign="top"><a href="#parent-1">parent/1</a></td><td></td></tr><tr><td valign="top"><a href="#pidof-1">pidof/1</a></td><td>retrieves the system PID of the process similar to getpid(2).</td></tr><tr><td valign="top"><a href="#pivot_root-3">pivot_root/3</a></td><td>(Linux only) pivot_root(2) : change the root filesystem.</td></tr><tr><td valign="top"><a href="#pledge-3">pledge/3</a></td><td>(OpenBSD only) pledge(2) : restrict system operations
-<pre>  prx:pledge(Task, "stdio proc exec", [])</pre></td></tr><tr><td valign="top"><a href="#prctl-6">prctl/6</a></td><td>(Linux only) prctl(2) : operations on a process.</td></tr><tr><td valign="top"><a href="#ptrace-5">ptrace/5</a></td><td>(Linux only) ptrace(2) : trace processes.</td></tr><tr><td valign="top"><a href="#read-3">read/3</a></td><td>read(2) : read bytes from a file descriptor.</td></tr><tr><td valign="top"><a href="#readdir-2">readdir/2</a></td><td>readdir(3) : retrieve list of objects in a directory.</td></tr><tr><td valign="top"><a href="#replace_process_image-1">replace_process_image/1</a></td><td>Replace the port process image using execve(2)/fexecve(2).</td></tr><tr><td valign="top"><a href="#replace_process_image-3">replace_process_image/3</a></td><td>Replace the port process image using execve(2)/fexecve(2).</td></tr><tr><td valign="top"><a href="#rmdir-2">rmdir/2</a></td><td>rmdir(2) : delete a directory.</td></tr><tr><td valign="top"><a href="#select-5">select/5</a></td><td>select(2) : poll a list of file descriptor for events.</td></tr><tr><td valign="top"><a href="#setenv-4">setenv/4</a></td><td>setenv(3) : set an environment variable.</td></tr><tr><td valign="top"><a href="#setgid-2">setgid/2</a></td><td>setgid(2) : set the GID of the process.</td></tr><tr><td valign="top"><a href="#setgroups-2">setgroups/2</a></td><td>setgroups(2) : set the supplementary groups of the process.</td></tr><tr><td valign="top"><a href="#sethostname-2">sethostname/2</a></td><td>sethostname(2) : set the system hostname.</td></tr><tr><td valign="top"><a href="#setns-2">setns/2</a></td><td>(Linux only) setns(2) : attach to a namespace.</td></tr><tr><td valign="top"><a href="#setns-3">setns/3</a></td><td>(Linux only) setns(2) : attach to a namespace, specifying
-namespace type.</td></tr><tr><td valign="top"><a href="#setpgid-3">setpgid/3</a></td><td>setpgid(2) : set process group.</td></tr><tr><td valign="top"><a href="#setpriority-4">setpriority/4</a></td><td>setpriority(2) : set scheduling priority of process, process
+<pre>  prx:pledge(Task, "stdio proc exec", [])</pre></td></tr><tr><td valign="top"><a href="#prctl-6">prctl/6</a></td><td>(Linux only) prctl(2) : operations on a process.</td></tr><tr><td valign="top"><a href="#ptrace-5">ptrace/5</a></td><td>(Linux only) ptrace(2) : trace processes.</td></tr><tr><td valign="top"><a href="#read-3">read/3</a></td><td>read(2) : read bytes from a file descriptor.</td></tr><tr><td valign="top"><a href="#readdir-2">readdir/2</a></td><td>readdir(3) : retrieve list of objects in a directory.</td></tr><tr><td valign="top"><a href="#replace_process_image-1">replace_process_image/1</a></td><td>Replace the port process image using execve(2)/fexecve(2).</td></tr><tr><td valign="top"><a href="#replace_process_image-3">replace_process_image/3</a></td><td>Replace the port process image using execve(2)/fexecve(2).</td></tr><tr><td valign="top"><a href="#rmdir-2">rmdir/2</a></td><td>rmdir(2) : delete a directory.</td></tr><tr><td valign="top"><a href="#select-5">select/5</a></td><td>select(2) : poll a list of file descriptor for events.</td></tr><tr><td valign="top"><a href="#setcpid-3">setcpid/3</a></td><td>setcpid() : Set options for child process of prx control process.</td></tr><tr><td valign="top"><a href="#setcpid-4">setcpid/4</a></td><td>setcpid() : Set options for child process of prx control process.</td></tr><tr><td valign="top"><a href="#setenv-4">setenv/4</a></td><td>setenv(3) : set an environment variable.</td></tr><tr><td valign="top"><a href="#setgid-2">setgid/2</a></td><td>setgid(2) : set the GID of the process.</td></tr><tr><td valign="top"><a href="#setgroups-2">setgroups/2</a></td><td>setgroups(2) : set the supplementary groups of the process.</td></tr><tr><td valign="top"><a href="#sethostname-2">sethostname/2</a></td><td>sethostname(2) : set the system hostname.</td></tr><tr><td valign="top"><a href="#setns-2">setns/2</a></td><td>(Linux only) setns(2) : attach to a namespace.</td></tr><tr><td valign="top"><a href="#setns-3">setns/3</a></td><td>(Linux only) setns(2) : attach to a namespace, specifying
+namespace type.</td></tr><tr><td valign="top"><a href="#setopt-3">setopt/3</a></td><td>setopt() : set options for the prx control process.</td></tr><tr><td valign="top"><a href="#setpgid-3">setpgid/3</a></td><td>setpgid(2) : set process group.</td></tr><tr><td valign="top"><a href="#setpriority-4">setpriority/4</a></td><td>setpriority(2) : set scheduling priority of process, process
 group or user.</td></tr><tr><td valign="top"><a href="#setproctitle-2">setproctitle/2</a></td><td>setproctitle(3) : set the process title.</td></tr><tr><td valign="top"><a href="#setresgid-4">setresgid/4</a></td><td>setresgid(2) : set real, effective and saved group ID.</td></tr><tr><td valign="top"><a href="#setresuid-4">setresuid/4</a></td><td>setresuid(2) : set real, effective and saved user ID.</td></tr><tr><td valign="top"><a href="#setrlimit-3">setrlimit/3</a></td><td>setrlimit(2) : set a resource limit.</td></tr><tr><td valign="top"><a href="#setsid-1">setsid/1</a></td><td>setsid(2) : create a new session.</td></tr><tr><td valign="top"><a href="#setuid-2">setuid/2</a></td><td>setuid(2) : change UID.</td></tr><tr><td valign="top"><a href="#sh-2">sh/2</a></td><td></td></tr><tr><td valign="top"><a href="#sigaction-3">sigaction/3</a></td><td>sigaction(2) : set process behaviour for signals.</td></tr><tr><td valign="top"><a href="#socket-4">socket/4</a></td><td>socket(2) : retrieve file descriptor for communication endpoint.</td></tr><tr><td valign="top"><a href="#start_link-1">start_link/1</a></td><td></td></tr><tr><td valign="top"><a href="#stdin-2">stdin/2</a></td><td>Send data to the standard input of the process.</td></tr><tr><td valign="top"><a href="#stop-1">stop/1</a></td><td>terminate the task.</td></tr><tr><td valign="top"><a href="#sudo-0">sudo/0</a></td><td>Convenience function to fork a privileged process in the shell.</td></tr><tr><td valign="top"><a href="#sudo-1">sudo/1</a></td><td>Convenience function to fork a privileged process in the shell.</td></tr><tr><td valign="top"><a href="#task-3">task/3</a></td><td></td></tr><tr><td valign="top"><a href="#task-4">task/4</a></td><td></td></tr><tr><td valign="top"><a href="#umount-2">umount/2</a></td><td>umount(2) : unmount a filesystem.</td></tr><tr><td valign="top"><a href="#unlink-2">unlink/2</a></td><td>unlink(2) : delete references to a file.</td></tr><tr><td valign="top"><a href="#unsetenv-2">unsetenv/2</a></td><td>unsetenv(3) : remove an environment variable.</td></tr><tr><td valign="top"><a href="#unshare-2">unshare/2</a></td><td>(Linux only) unshare(2) : allows creating a new namespace in
 the current process.</td></tr><tr><td valign="top"><a href="#waitpid-3">waitpid/3</a></td><td>waitpid(2) : wait for child process.</td></tr><tr><td valign="top"><a href="#write-3">write/3</a></td><td>write(2): writes a buffer to a file descriptor and returns the
 number of bytes written.</td></tr></table>
@@ -362,41 +373,6 @@ chdir(Task :: <a href="#type-task">task()</a>, Arg1 :: iodata()) -&gt; ok | {err
 
 chdir(2) : change process current working directory.
 
-<a name="child-2"></a>
-
-### child/2 ###
-
-<pre><code>
-child(Task :: <a href="#type-task">task()</a>, Pid :: <a href="#type-task">task()</a> | <a href="#type-pid_t">pid_t()</a>) -&gt; <a href="#type-child">child()</a> | error
-</code></pre>
-
-retrieve process info for forked processes
-
-Retrieve the map for a child process as returned in prx:children/1.
-
-child/2 searches the list of a process' children for a PID (an erlang or
-a system PID) and returns a map containing the parent's file descriptors
-towards the child.
-
-<a name="children-1"></a>
-
-### children/1 ###
-
-<pre><code>
-children(Task :: <a href="#type-task">task()</a>) -&gt; [<a href="#type-child">child()</a>]
-</code></pre>
-
-Returns the list of child PIDs for this process.
-
-Each child task is a map composed of:
-* pid: system pid
-* exec: true if the child has called exec()
-* fdctl: parent end of CLOEXEC file descriptor used to monitor if
-the child process has called exec()
-* stdin: parent end of the child process' standard input
-* stdout: parent end of the child process' standard output
-* stderr: parent end of the child process' standard error
-
 <a name="chmod-3"></a>
 
 ### chmod/3 ###
@@ -464,6 +440,41 @@ close(2) : close a file descriptor.
 <pre><code>
 cmd(Task :: <a href="#type-task">task()</a>, Cmd :: [iodata()]) -&gt;binary() | {error, <a href="#type-posix">posix()</a>}
 </code></pre>
+
+<a name="cpid-1"></a>
+
+### cpid/1 ###
+
+<pre><code>
+cpid(Task :: <a href="#type-task">task()</a>) -&gt; [<a href="#type-cpid">cpid()</a>]
+</code></pre>
+
+Returns the list of child PIDs for this process.
+
+Each child task is a map composed of:
+* pid: system pid
+* exec: true if the child has called exec()
+* fdctl: parent end of CLOEXEC file descriptor used to monitor if
+the child process has called exec()
+* stdin: parent end of the child process' standard input
+* stdout: parent end of the child process' standard output
+* stderr: parent end of the child process' standard error
+
+<a name="cpid-2"></a>
+
+### cpid/2 ###
+
+<pre><code>
+cpid(Task :: <a href="#type-task">task()</a>, Pid :: <a href="#type-task">task()</a> | <a href="#type-pid_t">pid_t()</a>) -&gt; <a href="#type-cpid">cpid()</a> | error
+</code></pre>
+
+retrieve process info for forked processes
+
+Retrieve the map for a child process as returned in prx:cpid/1.
+
+cpid/2 searches the list of a process' children for a PID (an erlang or
+a system PID) and returns a map containing the parent's file descriptors
+towards the child.
 
 <a name="drv-1"></a>
 
@@ -718,6 +729,39 @@ Results in a process tree:
 forkchain(Task :: <a href="#type-task">task()</a>) -&gt; [<a href="#type-pid_t">pid_t()</a>]
 </code></pre>
 
+<a name="getcpid-2"></a>
+
+### getcpid/2 ###
+
+<pre><code>
+getcpid(Task :: <a href="#type-task">task()</a>, Opt :: atom()) -&gt; <a href="#type-uint32_t">uint32_t()</a> | false
+</code></pre>
+
+getcpid() : Get options for child process of prx control process
+
+Control behaviour of an exec()'ed process.
+
+See getcpid/3 for options.
+
+<a name="getcpid-3"></a>
+
+### getcpid/3 ###
+
+<pre><code>
+getcpid(Task :: <a href="#type-task">task()</a>,Pid :: <a href="#type-task">task()</a> | <a href="#type-cpid">cpid()</a> | <a href="#type-pid_t">pid_t()</a>,Opt :: atom()) -&gt;<a href="#type-uint32_t">uint32_t()</a> | false
+</code></pre>
+
+getcpid() : Retrieve attributes set by the prx control process
+for a child process
+
+* flowcontrol: number of messages allowed from process
+
+-1 : flowcontrol disabled
+0 : stdout/stderr for process is not read
+0+ : read this many messages from the process
+
+* signaloneof: signal sent to child process on shutdown
+
 <a name="getcwd-1"></a>
 
 ### getcwd/1 ###
@@ -767,6 +811,58 @@ gethostname(Task :: <a href="#type-task">task()</a>) -&gt; {ok, binary()} | {err
 </code></pre>
 
 gethostname(2) : retrieve the system hostname
+
+<a name="getopt-2"></a>
+
+### getopt/2 ###
+
+<pre><code>
+getopt(Task :: <a href="#type-task">task()</a>, Arg1 :: <a href="#type-prx_opt">prx_opt()</a>) -&gt; false | <a href="#type-uint32_t">uint32_t()</a>
+</code></pre>
+
+getopt() : get options for the prx control process
+
+Retrieve port options for a prx control process. These options are
+configurable per process, with the default settings inherited
+from the parent.
+
+The initial values for these options are set for the port by
+prx:fork/0:
+
+maxchild : non_neg_integer() : (ulimit -n) / 4 - 4
+
+Number of child processes allowed for this process. This
+value can be modified by adjusting RLIMIT_NOFILE for
+the process.
+
+exit_status : 1 | 0 : 1
+
+Controls whether the controlling Erlang process is
+informed of a process' exit value.
+
+maxforkdepth : non_neg_integer() : 16
+
+Sets the maximum length of the fork chain.
+
+termsig : 1 | 0 : 1
+
+If a child process exits because of a signal, notify
+the controlling Erlang process.
+
+flowcontrol : 1 | 0 : 0
+
+Sets whether flow control is enabled/disabled by default
+for a newly forked process forked. Flow control is
+applied after the child process calls exec().
+
+See setcpid/3,4.
+
+signaloneof : 1 | 0 : 15
+
+Send a signal to a child process on shutdown (stdin of
+the alcove control process is closed).
+
+See setcpid/3,4.
 
 <a name="getpgrp-1"></a>
 
@@ -1033,7 +1129,7 @@ open(2) : create a file, specifying permissions
 ### parent/1 ###
 
 <pre><code>
-parent(Task :: <a href="#type-task">task()</a>) -&gt; <a href="#type-task">task()</a>
+parent(Task :: <a href="#type-task">task()</a>) -&gt; <a href="#type-task">task()</a> | undefined
 </code></pre>
 
 <a name="pidof-1"></a>
@@ -1234,7 +1330,7 @@ rmdir(2) : delete a directory
 ### select/5 ###
 
 <pre><code>
-select(Task::<a href="#type-task">task()</a>, Readfds::[<a href="#type-fd">fd()</a>], Writefds::[<a href="#type-fd">fd()</a>], Exceptfds::[<a href="#type-fd">fd()</a>], Timeout::infinity | #{sec =&gt; <a href="#type-int64_t">int64_t()</a>, usec =&gt; <a href="#type-int64_t">int64_t()</a>}) -&gt; {ok, [<a href="#type-fd">fd()</a>], [<a href="#type-fd">fd()</a>], [<a href="#type-fd">fd()</a>]} | {error, <a href="#type-posix">posix()</a>}
+select(Task::<a href="#type-task">task()</a>, Readfds::[<a href="#type-fd">fd()</a>], Writefds::[<a href="#type-fd">fd()</a>], Exceptfds::[<a href="#type-fd">fd()</a>], Timeout::null | NULL | #{sec =&gt; <a href="#type-int64_t">int64_t()</a>, usec =&gt; <a href="#type-int64_t">int64_t()</a>}) -&gt; {ok, [<a href="#type-fd">fd()</a>], [<a href="#type-fd">fd()</a>], [<a href="#type-fd">fd()</a>]} | {error, <a href="#type-posix">posix()</a>}
 </code></pre>
 <br />
 
@@ -1245,7 +1341,7 @@ a timeout is reached or interrupted by a signal.
 
 The Timeout value may be:
 
-* `infinity` (block forever)
+* `null` (block forever)
 
 * a map containing:
 
@@ -1260,6 +1356,48 @@ For example:
   {ok,[],[],[]} = prx:select(Task, [], [], [], #{sec => 10, usec => 100}).
 ```
 
+
+<a name="setcpid-3"></a>
+
+### setcpid/3 ###
+
+<pre><code>
+setcpid(Task :: <a href="#type-task">task()</a>, Opt :: atom(), Val :: <a href="#type-uint32_t">uint32_t()</a>) -&gt;boolean()
+</code></pre>
+
+setcpid() : Set options for child process of prx control process
+
+Control behaviour of an exec()'ed process.
+
+See setcpid/4 for options.
+
+<a name="setcpid-4"></a>
+
+### setcpid/4 ###
+
+<pre><code>
+setcpid(Task :: <a href="#type-task">task()</a>,Pid :: <a href="#type-task">task()</a> | <a href="#type-cpid">cpid()</a> | <a href="#type-pid_t">pid_t()</a>,Opt :: atom(),Val :: <a href="#type-uint32_t">uint32_t()</a>) -&gt;boolean()
+</code></pre>
+
+setcpid() : Set options for child process of prx control process
+
+* flowcontrol: enable rate limiting of the stdout and stderr
+of a child process. stdin is not rate limited
+(default: -1 (disabled))
+
+0 : stdout/stderr for process is not read
+1-2147483646 : read this many messages from the process
+>= 2147483647 : disable flow control
+
+NOTE: the limit applies to stdout and stderr. If the limit
+is set to 1, it is possible to get:
+
+* 1 message from stdout
+* 1 message from stderr
+* 1 message from stdout and stderr
+
+* signaloneof: the prx control process sends this signal
+to the child process on shutdown (default: 15 (SIGTERM))
 
 <a name="setenv-4"></a>
 
@@ -1361,6 +1499,18 @@ namespace type
 ```
   ok = prx:setns(Task, FD, clone_newnet)
 ```
+
+<a name="setopt-3"></a>
+
+### setopt/3 ###
+
+<pre><code>
+setopt(Task :: <a href="#type-task">task()</a>, Arg1 :: <a href="#type-prx_opt">prx_opt()</a>, Arg2 :: <a href="#type-uint32_t">uint32_t()</a>) -&gt;false | <a href="#type-uint32_t">uint32_t()</a>
+</code></pre>
+
+setopt() : set options for the prx control process
+
+See getopt/3 for options.
 
 <a name="setpgid-3"></a>
 
