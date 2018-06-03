@@ -1129,7 +1129,7 @@ open(2) : create a file, specifying permissions
 ### parent/1 ###
 
 <pre><code>
-parent(Task :: <a href="#type-task">task()</a>) -&gt; <a href="#type-task">task()</a> | undefined
+parent(Task :: <a href="#type-task">task()</a>) -&gt; <a href="#type-task">task()</a> | noproc
 </code></pre>
 
 <a name="pidof-1"></a>
@@ -1137,7 +1137,7 @@ parent(Task :: <a href="#type-task">task()</a>) -&gt; <a href="#type-task">task(
 ### pidof/1 ###
 
 <pre><code>
-pidof(Task :: <a href="#type-task">task()</a>) -&gt; <a href="#type-pid_t">pid_t()</a>
+pidof(Task :: <a href="#type-task">task()</a>) -&gt; <a href="#type-pid_t">pid_t()</a> | noproc
 </code></pre>
 
 retrieves the system PID of the process similar to getpid(2)
