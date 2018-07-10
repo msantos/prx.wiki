@@ -764,7 +764,7 @@ forkchain(Task :: <a href="#type-task">task()</a>) -&gt; [<a href="#type-pid_t">
 ### getcpid/2 ###
 
 <pre><code>
-getcpid(Task :: <a href="#type-task">task()</a>, Opt :: atom()) -&gt; <a href="#type-uint32_t">uint32_t()</a> | false
+getcpid(Task :: <a href="#type-task">task()</a>, Opt :: atom()) -&gt; <a href="#type-int32_t">int32_t()</a> | false
 </code></pre>
 
 getcpid() : Get options for child process of prx control process
@@ -778,7 +778,7 @@ See getcpid/3 for options.
 ### getcpid/3 ###
 
 <pre><code>
-getcpid(Task :: <a href="#type-task">task()</a>,Pid :: <a href="#type-task">task()</a> | <a href="#type-cpid">cpid()</a> | <a href="#type-pid_t">pid_t()</a>,Opt :: atom()) -&gt;<a href="#type-uint32_t">uint32_t()</a> | false
+getcpid(Task :: <a href="#type-task">task()</a>,Pid :: <a href="#type-task">task()</a> | <a href="#type-cpid">cpid()</a> | <a href="#type-pid_t">pid_t()</a>,Opt :: atom()) -&gt;<a href="#type-int32_t">int32_t()</a> | false
 </code></pre>
 
 getcpid() : Retrieve attributes set by the prx control process
@@ -847,7 +847,7 @@ gethostname(2) : retrieve the system hostname
 ### getopt/2 ###
 
 <pre><code>
-getopt(Task :: <a href="#type-task">task()</a>, Arg1 :: <a href="#type-prx_opt">prx_opt()</a>) -&gt; false | <a href="#type-uint32_t">uint32_t()</a>
+getopt(Task :: <a href="#type-task">task()</a>, Arg1 :: <a href="#type-prx_opt">prx_opt()</a>) -&gt; false | <a href="#type-int32_t">int32_t()</a>
 </code></pre>
 
 getopt() : get options for the prx control process
@@ -879,15 +879,15 @@ termsig : 1 | 0 : 1
 If a child process exits because of a signal, notify
 the controlling Erlang process.
 
-flowcontrol : 1 | 0 : 0
+flowcontrol : int32_t() : -1 (disabled)
 
-Sets whether flow control is enabled/disabled by default
-for a newly forked process forked. Flow control is
-applied after the child process calls exec().
+Sets the default flow control behaviour for a newly
+forked process. Flow control is applied after the child
+process calls exec().
 
 See setcpid/3,4.
 
-signaloneof : 1 | 0 : 15
+signaloneof : 0-254 : 15
 
 Send a signal to a child process on shutdown (stdin of
 the alcove control process is closed).
@@ -1404,7 +1404,7 @@ For example:
 ### setcpid/3 ###
 
 <pre><code>
-setcpid(Task :: <a href="#type-task">task()</a>, Opt :: atom(), Val :: <a href="#type-uint32_t">uint32_t()</a>) -&gt;boolean()
+setcpid(Task :: <a href="#type-task">task()</a>, Opt :: atom(), Val :: <a href="#type-int32_t">int32_t()</a>) -&gt;boolean()
 </code></pre>
 
 setcpid() : Set options for child process of prx control process
@@ -1418,7 +1418,7 @@ See setcpid/4 for options.
 ### setcpid/4 ###
 
 <pre><code>
-setcpid(Task :: <a href="#type-task">task()</a>,Pid :: <a href="#type-task">task()</a> | <a href="#type-cpid">cpid()</a> | <a href="#type-pid_t">pid_t()</a>,Opt :: atom(),Val :: <a href="#type-uint32_t">uint32_t()</a>) -&gt;boolean()
+setcpid(Task :: <a href="#type-task">task()</a>,Pid :: <a href="#type-task">task()</a> | <a href="#type-cpid">cpid()</a> | <a href="#type-pid_t">pid_t()</a>,Opt :: atom(),Val :: <a href="#type-int32_t">int32_t()</a>) -&gt;boolean()
 </code></pre>
 
 setcpid() : Set options for child process of prx control process
@@ -1429,7 +1429,7 @@ of a child process. stdin is not rate limited
 
 0 : stdout/stderr for process is not read
 1-2147483646 : read this many messages from the process
->= 2147483647 : disable flow control
+-1 : disable flow control
 
 NOTE: the limit applies to stdout and stderr. If the limit
 is set to 1, it is possible to get:
@@ -1547,7 +1547,7 @@ namespace type
 ### setopt/3 ###
 
 <pre><code>
-setopt(Task :: <a href="#type-task">task()</a>, Arg1 :: <a href="#type-prx_opt">prx_opt()</a>, Arg2 :: <a href="#type-uint32_t">uint32_t()</a>) -&gt;false | <a href="#type-uint32_t">uint32_t()</a>
+setopt(Task :: <a href="#type-task">task()</a>, Arg1 :: <a href="#type-prx_opt">prx_opt()</a>, Arg2 :: <a href="#type-int32_t">int32_t()</a>) -&gt;boolean()
 </code></pre>
 
 setopt() : set options for the prx control process
