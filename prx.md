@@ -140,7 +140,7 @@ posix() = <a href="alcove.md#type-posix">alcove:posix()</a>
 
 
 <pre><code>
-prx_opt() = maxchild |exit_status |maxforkdepth |termsig |flowcontrol |signaloneof
+prx_opt() = maxchild | exit_status | maxforkdepth | termsig |flowcontrol | signaloneof
 </code></pre>
 
 

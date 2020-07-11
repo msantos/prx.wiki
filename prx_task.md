@@ -38,7 +38,7 @@ op() = {function(), list()} |{module(), function(), list()} |{module(), function
 
 
 <pre><code>
-option() = state |errexit |{state, boolean()} |{errexit, boolean()} |{transform,fun((any()) -&gt;ok | {ok, State :: any()} | {error, <a href="prx.md#type-posix">prx:posix()</a>})}
+option() = state | errexit |{state, boolean()} |{errexit, boolean()} |{transform,fun((any()) -&gt;ok | {ok, State :: any()} | {error, <a href="prx.md#type-posix">prx:posix()</a>})}
 </code></pre>
 
 <a name="index"></a>
