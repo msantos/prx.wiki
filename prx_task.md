@@ -5,7 +5,7 @@
 * [Function Index](#index)
 * [Function Details](#functions)
 
-Copyright (c) 2016 Michael Santos <michael.santos@gmail.com>
+Copyright (c) 2016-2020 Michael Santos <michael.santos@gmail.com>
 
 <a name="types"></a>
 
